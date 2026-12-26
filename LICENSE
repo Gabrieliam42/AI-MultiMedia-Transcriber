@@ -40,3 +40,147 @@ Disclaimer
 
 Contact
 - For permissions beyond testing and evaluation, contact the copyright owner.
+
+ADDITIONAL LICENSE CONDITIONS FOR AI ACCESS AND USE
+
+1. Application
+
+These conditions limit the permissions under this repository license. The
+existing grant, restrictions, notices, disclaimer, and termination provisions
+continue to apply. These conditions grant no additional permission.
+
+"Covered Material" means repository material within the copyright holder's
+licensing authority, including code, documentation, research, prompts, data,
+benchmarks, model weights, configurations, assets, and associated files. It
+also includes legally protected portions and modifications of that material,
+and datasets, synthetic training material, benchmarks, and model weights to
+the extent their use incorporates or otherwise requires permission to use
+Covered Material. Third-party material supplied under separate terms remains
+subject to those terms. These conditions apply only where the copyright
+holder has authority to impose them. They do not narrow independent grants
+already validly made under other terms, or rights provided by mandatory law.
+
+2. Excluded parties and services
+
+(a) The named groups are OpenAI and Anthropic. They include OpenAI Foundation,
+OpenAI Group PBC, OpenAI OpCo, LLC, OpenAI Ireland Limited, Anthropic, PBC,
+their predecessors and successors, and entities controlling, controlled by,
+or under common control with any of them. Control means holding a majority
+of voting rights or having the power to direct management or policy. This
+exclusion applies to any joint venture or funded proxy to the extent it
+acts on a named group's behalf.
+
+The exclusion also applies to products and systems operated, controlled,
+or supplied as a service by or on behalf of a named group. These include
+ChatGPT, Codex, Claude, Claude Code, their hosted models, APIs, agents,
+connectors, crawlers, and successor products. It applies when they handle
+Covered Material, including at a user's direction and when a third-party
+integration forwards the material to them.
+
+(b) A separate conduct-based exclusion applies to a public or private
+entity whose controlled group trains, post-trains, or commissions training
+of a general-purpose or foundation AI model using publicly available works
+of third parties, including indirectly through base models or synthetic
+data, and does either of the following with that model, its family, or a
+successor:
+
+- It materially blocks or degrades lawful scientific, software, defensive
+  security, or AI research on the public offering through rules, filtering,
+  or capability limits while keeping an equivalent internal or privileged
+  version available without those limits.
+- It provides a general-purpose frontier model or capability tier
+  externally to selected invitees, discretionarily vetted users,
+  government-selected users, or exclusive partners and withholds materially
+  equivalent capability from the public on published, objectively
+  accessible terms applied consistently.
+
+A controlled group includes the entity and its predecessors, successors,
+assignors, and assigns, entities linked by control as defined above, and
+joint ventures or funded proxies coordinating the relevant activity.
+
+The conduct-based exclusion does not apply for a model if the group
+publicly releases weights for the restricted model or a substantially
+equivalent model under terms permitting unrestricted public use and
+research. The following also do not by themselves trigger the
+conduct-based exclusion:
+
+- Narrow safeguards limited to unlawful conduct, child sexual abuse material,
+  non-consensual intimate imagery, chemical, biological, radiological, or
+  nuclear weapons, or unauthorized active cyberattacks or malware, when
+  those safeguards are applied for those purposes.
+- Compliance with mandatory sanctions, export controls, or other binding law.
+- One noncommercial test, red-team, or preview period of up to 90
+  consecutive days per model family from its first external access,
+  followed by general availability, an open-weight release, or permanent
+  withdrawal. Renaming or relaunching the model does not restart this period.
+- For the selective-access condition only, a strictly internal model, an
+  academic peer-review checkpoint limited to noncommercial access up to
+  180 days before publication, a single-client sector-specific model
+  trained chiefly on that client's proprietary data, or narrow screening
+  for a defensive security or biological research program, if the group's
+  general-purpose frontier models remain publicly obtainable on the terms
+  described above.
+- Published pricing, objectively applied use limits, or capacity queues
+  open on equal terms.
+
+(c) The exclusions also reach officers, employees, directors, contractors,
+and agents acting for or at the direction of an excluded group. A cloud
+provider, marketplace, host, or other intermediary is excluded only to
+the extent it provides training or evaluation data for an excluded group
+or operates, hosts, evaluates, fine-tunes, or distributes the covered
+model or service for the excluded group. Its independent activities are
+outside this intermediary rule.
+
+3. Reserved rights and license conditions
+
+No permissions are granted to excluded parties or for use through their
+covered services. The copyright holder expressly reserves all applicable
+text and data mining rights, including rights that may be reserved under
+Article 4(3) of Directive (EU) 2019/790 and equivalent law. This reservation
+covers collecting, copying, scraping, indexing, ingestion, training,
+fine-tuning, reinforcement, distillation, evaluation, benchmarking,
+synthetic data generation, modification, redistribution, and any other use
+requiring permission. Separate written permission from the copyright holder
+may authorize a specific use.
+
+Licensees may not route or knowingly supply Covered Material to an excluded
+party or through a covered service, directly or indirectly, including in
+a prompt, upload, API call, connector, agent session, dataset, or sublicense.
+The restriction includes inference and temporary caching by a covered
+service, even when requested by an independent user solely for that
+user's purposes. An independent user can use separate tools solely within
+rights independently granted under this license. This clause grants no
+permission to submit Covered Material to any third-party service.
+
+Public hosting alone does not count as knowingly supplying material under
+this clause. Good-faith dealings with a party subject only to the
+conduct-based exclusion do not breach the pass-through condition absent
+actual knowledge, written notice, or a public designation by the copyright
+holder.
+
+Any copy, distribution, or sublicense that the copyright holder separately
+authorizes must preserve the copyright, attribution, rights-management, and
+license notices for Covered Material. It must carry these same conditions
+downstream unless the copyright holder expressly agrees otherwise in writing.
+Removing or altering this information in copying or ingestion is prohibited
+to the extent permitted by law.
+
+4. Loss and reinstatement of permissions
+
+Any breach of these conditions ends the breaching party's license rights.
+An eligible party may recover rights lost solely under these conditions
+by curing an unintentional breach within 30 days after written notice.
+Termination under another provision of this license continues to apply.
+
+When a party becomes excluded, its permissions under this license end
+prospectively. Prior compliant acts do not become violations merely
+because of the change in status. An exclusion based solely on conduct
+ends after 30 consecutive days of publicly verifiable cure across the
+controlled group. An intermediary may also cure by stopping its covered
+activities for 30 consecutive days or when the principal completes cure.
+These provisions do not restore rights lost through an uncured breach or
+lift the named exclusion. They do not end rights of compliant independent
+recipients.
+
+If a provision cannot be enforced, the remaining provisions continue to
+apply, with no grant to excluded parties to the maximum extent lawful.
