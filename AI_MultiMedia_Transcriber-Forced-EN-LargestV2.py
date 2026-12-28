@@ -8,7 +8,6 @@ import torch
 import os
 import pytubefix as pytube
 from faster_whisper import WhisperModel
-import math
 import sys
 import ctypes
 import subprocess
@@ -96,10 +95,10 @@ def transcribe_audio_file(audio_file):
         return None, []
 
 def convert_time_to_srt_format(seconds):
-    hours = int(seconds // 3600)
-    minutes = int((seconds % 3600) // 60)
-    seconds = int(seconds % 60)
-    milliseconds = int((seconds - int(seconds)) * 1000)
+    total_milliseconds = int(round(seconds * 1000))
+    hours, remainder = divmod(total_milliseconds, 3600000)
+    minutes, remainder = divmod(remainder, 60000)
+    seconds, milliseconds = divmod(remainder, 1000)
     return f"{hours:02}:{minutes:02}:{seconds:02},{milliseconds:03}"
 
 def save_subtitles_as_srt(video_file, segments):
@@ -138,8 +137,8 @@ def process_selected_file():
         sys.stdout = logger
 
         try:
-            if media_file.endswith((".mp4", ".mkv", ".wav", ".mp3")):
-                if media_file.endswith((".mp4", ".mkv")):
+            if media_file.lower().endswith((".mp4", ".mkv", ".wav", ".mp3")):
+                if media_file.lower().endswith((".mp4", ".mkv")):
                     audio_file = extract_audio_from_video(media_file)
                     language_code, segments = transcribe_audio_file(audio_file)
                     if segments:
@@ -149,7 +148,10 @@ def process_selected_file():
                     if segments:
                         subtitle_file = save_subtitles_as_srt(media_file, segments)
 
-                messagebox.showinfo("Success", f"Transcription and subtitles saved to: {subtitle_file}")
+                if segments:
+                    messagebox.showinfo("Success", f"Transcription and subtitles saved to: {subtitle_file}")
+                else:
+                    messagebox.showwarning("No Subtitles", "No subtitles were produced, so no SRT file was saved.")
         except Exception as e:
             messagebox.showerror("Error", f"An error occurred: {e}")
         finally:
@@ -164,7 +166,7 @@ def process_youtube_video_url():
 
     try:
         yt_video = pytube.YouTube(youtube_url)
-        video_stream = yt_video.streams.get_highest_resolution()
+        video_stream = yt_video.streams.get_audio_only()
 
         if video_stream:
             current_directory = os.getcwd()
@@ -181,7 +183,10 @@ def process_youtube_video_url():
                 if segments:
                     subtitle_file = save_subtitles_as_srt(video_filename, segments)
 
-                messagebox.showinfo("Success", f"Transcription and subtitles saved to: {subtitle_file}")
+                if segments:
+                    messagebox.showinfo("Success", f"Transcription and subtitles saved to: {subtitle_file}")
+                else:
+                    messagebox.showwarning("No Subtitles", "No subtitles were produced, so no SRT file was saved.")
             except Exception as e:
                 print(f"An error occurred: {e}")
                 messagebox.showerror("Error", f"An error occurred: {e}")
@@ -189,7 +194,7 @@ def process_youtube_video_url():
                 sys.stdout = logger.terminal
                 logger.log.close()
         else:
-            messagebox.showwarning("Download Error", "No suitable video stream was found for download.")
+            messagebox.showwarning("Download Error", "No suitable audio stream was found for download.")
     except pytube.exceptions.PytubeError as e:
         messagebox.showwarning("Pytube Error", f"An error occurred with Pytube: {e}")
     except Exception as e:
